@@ -1,0 +1,13 @@
+{
+  "kind": "company",
+  "established": true,
+  "group": false,
+  "authority": "none",
+  "types": [],
+  "products": [],
+  "services": [
+    "e-commerce"
+  ],
+  "people": 12,
+  "turnover": 1900000
+}

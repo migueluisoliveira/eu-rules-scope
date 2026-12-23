@@ -1,0 +1,14 @@
+{
+  "kind": "company",
+  "established": true,
+  "group": false,
+  "authority": "none",
+  "types": [
+    "trust-qualified"
+  ],
+  "products": [],
+  "services": [],
+  "people": 5,
+  "turnover": 700000,
+  "defenceOnly": false
+}

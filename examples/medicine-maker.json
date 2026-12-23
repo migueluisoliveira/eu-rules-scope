@@ -1,0 +1,14 @@
+{
+  "kind": "company",
+  "established": true,
+  "group": false,
+  "authority": "none",
+  "types": [
+    "medicine-maker"
+  ],
+  "products": [],
+  "services": [],
+  "people": 300,
+  "turnover": 64000000,
+  "defenceOnly": false
+}

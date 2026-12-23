@@ -1,0 +1,11 @@
+{
+  "kind": "sole-trader",
+  "established": true,
+  "group": false,
+  "authority": "none",
+  "types": [],
+  "products": [],
+  "services": [],
+  "people": 3,
+  "turnover": 90000
+}

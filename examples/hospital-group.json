@@ -1,0 +1,18 @@
+{
+  "kind": "company",
+  "established": true,
+  "group": {
+    "people": 900,
+    "turnover": 71000000,
+    "balance": 58000000
+  },
+  "authority": "none",
+  "types": [
+    "healthcare"
+  ],
+  "products": [],
+  "services": [],
+  "people": 40,
+  "turnover": 3100000,
+  "defenceOnly": false
+}

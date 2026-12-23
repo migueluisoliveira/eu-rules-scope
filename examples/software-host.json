@@ -1,0 +1,16 @@
+{
+  "kind": "company",
+  "established": true,
+  "group": false,
+  "authority": "none",
+  "types": [
+    "cloud"
+  ],
+  "products": [],
+  "services": [],
+  "people": 30,
+  "turnover": 12000000,
+  "mainInPortugal": true,
+  "onlyProvider": false,
+  "defenceOnly": false
+}

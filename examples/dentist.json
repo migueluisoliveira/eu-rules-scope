@@ -1,0 +1,14 @@
+{
+  "kind": "company",
+  "established": true,
+  "group": false,
+  "authority": "none",
+  "types": [
+    "healthcare"
+  ],
+  "products": [],
+  "services": [],
+  "people": 6,
+  "turnover": 480000,
+  "onlyProvider": false
+}
