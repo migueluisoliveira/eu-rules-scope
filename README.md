@@ -71,7 +71,7 @@ flowchart LR
 | Domain name registration | in scope | in scope, but without a class | applies, class: can't say |
 | Service contracts that are left alone | signed before 28 June 2025 | signed before 7 December 2022 | a note with both |
 
-NIS2 itself may change: a proposal from 2026 (2026/0012(COD)) would add a class between medium and large. As far as I could find on 23 December 2026 it wasn't adopted.
+NIS2 itself may change: a proposal from 2026 (2026/0012(COD)) would add a class between medium and large. On 23 December 2026 the Parliament's page still said "Awaiting committee decision".
 
 ## Use
 
@@ -94,7 +94,7 @@ Node ≥ 22.18 runs the TypeScript directly, so there's no build step and no run
 
 - **Portugal only**, and not public bodies or higher education.
 - It says whether a law applies, not what to do then, and not whether a website is accessible ([site-audit-cli](https://github.com/migueluisoliveira/site-audit-cli) checks some of that).
-- I found no later change to either Portuguese law, but I couldn't confirm that on the official consolidated pages.
+- On 23 December 2026 the Diário da República listed no later change to DL 125/2025, and only one correction to DL 82/2022 (Declaração de Retificação 5/2023), which changes neither scope nor fines.
 - The dates from which the security measures count are my reading of the law.
 - One year of figures is accepted, though the law wants two. The answer says so.
 - How to add up a group with partner companies is left to the user. The question only names the rule.
