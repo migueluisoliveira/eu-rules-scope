@@ -101,8 +101,9 @@ test('ask: the figures of a group are asked one by one', async () => {
 });
 
 test('ask: what isn\'t understood or can\'t be right is asked again, Enter leaves it open, and the end of input ends it', async () => {
-  const again = await run(['ask'], '7\ncompany\n1\nnone\nmaybe\ny\n1\nnone\nnone\n');
-  assert.equal(again.err.match(/That has to be/g)?.length, 3);
+  const again = await run(['ask'], '7\ncompany\n1\n99\nnone\nmaybe\ny\n1\nnone\nnone\n');
+  assert.equal(again.err.match(/That has to be/g)?.length, 4);
+  assert.match(again.err, /  1\. a company\n  2\. a sole trader/);
   assert.equal(again.code, 0);
   const skipped = await run(['ask'], '1\nnone\ny\n\nnone\nnone\n');
   assert.match(skipped.out, /NIS2: can't say\n  Missing: authority/);

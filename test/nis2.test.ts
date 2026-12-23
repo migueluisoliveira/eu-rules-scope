@@ -29,6 +29,7 @@ test('every annex type of medium size is in, and no small one is, except those t
   for (const { id, special } of TYPES) {
     if (special === 'EU only') continue;
     assert.match(says(facts({ types: [id], ...medium })), /^in/, id);
+    if (special === 'domain registration') assert.equal(says(facts({ types: [id], ...small })), 'in nis2Domains', 'a rule of its own');
     assert.match(says(facts({ types: [id], ...small })), anySize.includes(id) ? /^in/ : /^out/, id);
   }
 });
@@ -50,6 +51,10 @@ test('a critical entity is in whatever it does, and "important" without a type i
 });
 
 test('where it has to be depends on the type: established, serving customers, or deciding in Portugal', () => {
+  // RJC 4(1)(b) and (c) name these. Everything else goes by where the company is established.
+  const byMain = ['cloud', 'data-centre', 'content-delivery', 'dns', 'top-level-domains', 'domain-registration', 'managed-it', 'managed-security', 'marketplace', 'search-engine', 'social-network'];
+  assert.deepEqual(TYPES.filter(t => t.where === 'mainInPortugal').map(t => t.id).toSorted(), byMain.toSorted());
+  assert.deepEqual(TYPES.filter(t => t.where === 'servesPortugal').map(t => t.id), ['telecom-network', 'telecom-service']);
   const nowhere = { established: false, servesPortugal: false, mainInPortugal: false };
   for (const [id, where] of [['food', 'established'], ['trust', 'established'], ['telecom-service', 'servesPortugal'], ['cloud', 'mainInPortugal'], ['dns', 'mainInPortugal'], ['domain-registration', 'mainInPortugal'], ['marketplace', 'mainInPortugal']] as const) {
     assert.match(says(facts({ types: [id], ...medium, ...nowhere, [where]: true })), /^in/, id);
@@ -61,6 +66,7 @@ test('where it has to be depends on the type: established, serving customers, or
 test('with several types one is enough, and the others can stay open', () => {
   assert.equal(says(facts({ types: ['cloud', 'food'], ...medium, mainInPortugal: false })), 'in nis2Size');
   assert.equal(says(without(facts({ types: ['cloud', 'telecom-service'], people: 30 }), 'mainInPortugal')), 'in nis2AnySize');
+  assert.equal(says(without(facts({ types: ['cloud', 'food'], ...medium, mainInPortugal: false }), 'established')), '? established', 'the food part may still bring it in');
   assert.equal(says(facts({ types: ['cloud', 'food'], people: 30, turnover: 12 * M, mainInPortugal: false })), '? balance', 'a missing fact goes before a closed door');
 });
 
@@ -69,6 +75,7 @@ test('disagreement: NIS2 lists makers of medicines and critical devices, the Por
     assert.equal(says(facts({ types: [id], ...large })), '? nis2EuOnly');
     assert.equal(says(facts({ types: [id], ...small })), 'out nis2Small', 'out by both texts');
     assert.equal(says(facts({ types: [id, 'chemicals'], ...large })), 'in nis2Size', 'in by its other type');
+    assert.deepEqual(nis2(facts({ types: [id, 'chemicals'], ...large })).notes, ['nis2EuOnly'], 'and it\'s told about this one');
   }
 });
 
@@ -76,7 +83,8 @@ test('what the tool doesn\'t cover is said, not guessed', () => {
   assert.equal(says(facts({ kind: 'public', types: ['healthcare'], ...large })), '? nis2Public');
   assert.equal(says(facts({ types: ['managed-it'], ...medium, defenceOnly: true })), '? nis2Defence');
   assert.equal(says(facts({ types: ['managed-it'], ...small, defenceOnly: true })), 'out nis2Small', 'out either way');
-  assert.deepEqual(nis2(facts({ types: ['bank'], ...large })).notes, ['nis2Finance']);
+  for (const id of ['bank', 'trading-venue', 'central-counterparty']) assert.deepEqual(nis2(facts({ types: [id], ...large })).notes, ['nis2Finance'], id);
+  assert.deepEqual(nis2(facts({ types: ['food'], ...large })).notes, []);
 });
 
 test('the list has no id twice, and a type that isn\'t on it is refused', () => {

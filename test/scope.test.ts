@@ -38,6 +38,12 @@ test('one year of figures is accepted, but the answer says so. A size that didn\
   assert.equal(noted(full({ types: [], people: 5 })), false);
 });
 
+test('whoever is in is told to register, from when the fines count, and that a warning comes first', () => {
+  const a = scope(full({ types: ['food'], people: 55 })).nis2;
+  assert.ok(a.answer === 'applies');
+  for (const rule of ['nis2Register', 'nis2Dates', 'nis2Warning']) assert.ok(a.notes.some(n => n.rule === rule), rule);
+});
+
 test('a company in a group is told that the EU text counts the whole group for the fine', () => {
   const noted = (f: Facts) => { const a = scope(f).nis2; return a.answer === 'applies' && a.notes.some(n => n.rule === 'groupTurnover'); };
   assert.equal(noted(full({ types: ['food'], people: 55, group: true })), true);

@@ -18,7 +18,8 @@ test('impossible values are refused, not read as something else', () => {
   refused({ established: 'yes' }, /true or false/);
   refused({ kind: 'barber' }, /company, sole-trader, public/);
   refused({ previousYear: { people: -5 } }, /previousYear is wrong: people/);
-  refused({ group: [3] }, /group/);
+  refused({ group: [3] }, /group has to hold/);
+  refused({ previousYear: null }, /previousYear has to hold/);
   refused([], /one object/);
   refused(null, /one object/);
 });

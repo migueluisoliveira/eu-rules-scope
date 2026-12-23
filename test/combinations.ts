@@ -10,13 +10,13 @@ const VALUES = {
   kind: [U, 'company', 'public'],
   established: [U, true, false],
   people: [U, 5, 60, 300],
-  turnover: [U, 1 * M, 60 * M],
-  balance: [U, 1 * M, 60 * M],
-  group: [U, false, true, { people: 300 }, { people: 300, turnover: 1 * M }],
+  turnover: [U, 1 * M, 12 * M, 60 * M],
+  balance: [U, 1 * M, 12 * M, 60 * M],
+  group: [U, false, true, { people: 300 }, { people: 5, turnover: 1 * M, balance: 1 * M }],
 } as const;
 const NIS2_VALUES = {
   ...VALUES,
-  types: [U, [], ['healthcare'], ['food'], ['cloud'], ['telecom-service'], ['trust-qualified'], ['domain-registration'], ['medicine-maker'], ['food', 'cloud']],
+  types: [U, [], ['healthcare'], ['food'], ['cloud'], ['telecom-service'], ['trust-qualified'], ['domain-registration'], ['medicine-maker'], ['food', 'cloud'], ['trust', 'healthcare'], ['food', 'telecom-service'], ['food', 'domain-registration'], ['medicine-maker', 'chemicals']],
   authority: [U, 'none', 'important', 'essential', 'critical'],
   onlyProvider: [U, true, false],
   defenceOnly: [U, true, false],
@@ -61,10 +61,11 @@ function outcome(a: Answer): string {
 function matters(key: string, facts: Record<string, unknown>, values: Values, law: 'nis2' | 'accessibility'): boolean {
   const options = known(values, key).filter(v => !(key === 'group.people' && (v as number) < (facts.people as number)));
   const differs = (rest: Record<string, unknown>) => new Set(options.map(v => {
-    try { return outcome(scope(set({ ...rest, ...facts }, key, v) as Facts)[law]); } catch (e) { if (e instanceof Wrong) return U; throw e; }
+    try { return outcome(scope(set(Object.entries(rest).reduce((f, [k, x]) => set(f, k, x), facts), key, v) as Facts)[law]); } catch (e) { if (e instanceof Wrong) return U; throw e; }
   }).filter(o => o !== U)).size > 1;
   if (differs({})) return true;
-  const open = Object.fromEntries(Object.keys(values).filter(k => facts[k] === U && k !== key).map(k => [k, known(values, k)]));
+  const inGroup = facts.group ? Object.keys(SUBFACTS).filter(k => (facts.group as Record<string, unknown>)[k.slice(6)] === U) : [];
+  const open = Object.fromEntries([...Object.keys(values).filter(k => facts[k] === U), ...inGroup].filter(k => k !== key).map(k => [k, known(values, k)]));
   for (const rest of combinations(open)) if (differs(rest)) return true;
   return false;
 }

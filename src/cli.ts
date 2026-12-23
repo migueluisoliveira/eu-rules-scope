@@ -4,7 +4,7 @@ import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { TYPES } from './annexes.ts';
 import { PRODUCTS, SERVICES } from './consumers.ts';
-import { readFacts, Wrong, type Fact, type Facts } from './facts.ts';
+import { readFacts, withFact, Wrong, type Fact, type Facts } from './facts.ts';
 import { QUESTIONS, type Question } from './questions.ts';
 import { scope, type Answer, type Applies, type Reason, type Scope } from './scope.ts';
 
@@ -68,13 +68,6 @@ function parse(q: Question, typed: string): unknown {
 }
 
 const HOW = (q: Question) => q.options === 'yes or no' ? 'yes or no' : q.options === 'number' ? 'a number, without commas' : q.several ? 'numbers with commas in between, or none' : 'a number';
-
-function withFact(facts: Facts, fact: Fact, value: unknown): Facts {
-  const [key, figure] = fact.split('.') as [keyof Facts, string?];
-  if (!figure) return { ...facts, [key]: value };
-  const old = facts[key];
-  return { ...facts, [key]: { ...(typeof old === 'object' ? old : {}), [figure]: value } };
-}
 
 async function ask(): Promise<Scope> {
   // In --json only the answer goes to stdout.

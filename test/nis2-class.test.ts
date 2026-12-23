@@ -46,8 +46,18 @@ test('the only provider of a service: the CNCS decides the class, unless the siz
   assert.equal(says(facts({ types: ['drinking-water'], ...large, onlyProvider: true })), 'essential classLarge');
 });
 
+test('a type that only the EU text lists doesn\'t change the class in Portugal', () => {
+  assert.equal(says(facts({ types: ['medicine-maker', 'chemicals'], ...large })), 'important classRest');
+});
+
+test('an open class is thrown, so it can\'t be taken for one', () => {
+  assert.throws(() => nis2Class(facts({ types: ['domain-registration'], ...small })), isUnknown);
+});
+
 test('disagreement: domain registration is in scope, but the law gives it no class', () => {
   assert.equal(says(facts({ types: ['domain-registration'], ...small })), '? classDomains');
+  assert.equal(says(facts({ types: ['food', 'domain-registration'], ...medium })), '? classDomains', 'the food part doesn\'t settle it');
+  assert.equal(says(facts({ types: ['food', 'domain-registration'], ...small, onlyProvider: true })), '? classDomains');
   assert.equal(says(facts({ types: ['domain-registration', 'dns'], ...small })), 'essential classAnySize');
 });
 
@@ -56,6 +66,10 @@ test('with several types the strictest class counts, and one that\'s still open 
   assert.equal(says(facts({ types: ['food', 'cloud'], ...large, mainInPortugal: false })), 'important classRest', 'the cloud part is under another country\'s law');
   const { mainInPortugal: _, ...unasked } = facts({ types: ['food', 'cloud'], ...large });
   assert.equal(says(unasked), '? mainInPortugal');
+  const { onlyProvider: __, ...unsaid } = facts({ types: ['trust', 'healthcare'], ...small });
+  assert.equal(says(unsaid), '? onlyProvider', 'the healthcare part could be for the CNCS to class');
+  const { established: ___, ...nowhere } = facts({ types: ['telecom-service', 'food'], ...small });
+  assert.equal(says(nowhere), 'important classRest', 'the food part is too small, wherever it is');
 });
 
 const upTo = (f: Facts, value?: 'essential' | 'important') => nis2Fines(f, value).map(x => x.upTo);

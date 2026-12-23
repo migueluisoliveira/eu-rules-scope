@@ -93,3 +93,11 @@ export function readFacts(input: unknown): Facts {
   if (typeof facts.group === 'object' && facts.group.people! < facts.people!) throw new Wrong('the group can\'t have fewer people than the company itself');
   return facts;
 }
+
+/** The facts with one more. A figure of a group or a year before goes inside it. */
+export function withFact(facts: Facts, fact: Fact, value: unknown): Facts {
+  const [key, figure] = fact.split('.') as [keyof Facts, string?];
+  if (!figure) return { ...facts, [key]: value };
+  const old = facts[key];
+  return { ...facts, [key]: { ...(typeof old === 'object' ? old : {}), [figure]: value } };
+}

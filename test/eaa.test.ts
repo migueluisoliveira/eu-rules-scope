@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { PRODUCTS, SERVICES } from '../src/consumers.ts';
-import { eaa } from '../src/eaa.ts';
+import { eaa, eaaFines } from '../src/eaa.ts';
 import { readFacts, type Facts } from '../src/facts.ts';
 import { attempt, isUnknown } from '../src/unknown.ts';
 import { eaaCombinations } from './combinations.ts';
@@ -52,6 +52,11 @@ test('only what can change the answer is asked', () => {
   assert.equal(says(without(facts({ services: ['e-books'], people: 14 }), 'products')), 'in eaaServices');
   assert.equal(says(without(facts({ services: ['e-books'], ...micro }), 'products')), '? products');
   assert.equal(says(without(facts({ products: ['computers'] }), 'services')), 'in eaaProducts');
+});
+
+test('the fines, which are only in Portuguese law: a sole trader pays far less', () => {
+  assert.deepEqual(eaaFines({ kind: 'company' }).map(f => [f.grade, f.from, f.upTo]), [['very serious', 24_000, 44_891.81], ['serious', 12_000, 24_000]]);
+  assert.deepEqual(eaaFines({ kind: 'sole-trader' }).map(f => [f.grade, f.from, f.upTo]), [['very serious', 2_000, 3_740.98], ['serious', 650, 1_500]]);
 });
 
 test('public bodies and companies from elsewhere aren\'t covered, and it says so', () => {

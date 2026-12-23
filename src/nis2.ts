@@ -41,18 +41,14 @@ function byTypes(facts: Facts): Verdict {
   const found = types.map(type => ({ where: type.where, here: facts[type.where], result: attempt(() => typeVerdict(type, facts)) }));
   const surely = found.filter(f => f.here).map(f => f.result);
   const inside = surely.filter((r): r is TypeVerdict => !isUnknown(r) && r.in);
-  if (inside.length) return { applies: true, rules: [...new Set(inside.map(v => v.rule))], notes: types.some(t => t.finance) ? ['nis2Finance'] : [] };
+  if (inside.length) return { applies: true, rules: [...new Set(inside.map(v => v.rule))], notes: [...(types.some(t => t.finance) ? ['nis2Finance' as const] : []), ...(types.some(t => t.special === 'EU only') ? ['nis2EuOnly' as const] : [])] };
 
-  const missing = surely.filter(isUnknown).find(u => u.missing);
-  if (missing) throw missing;
-  // From here on, nothing that's surely in Portugal is in. Something that can't be answered may already be among it.
+  // From here on, nothing that's surely in Portugal is in. If something there is open, or something is under other law, "doesn't apply" is off the table.
   const abroad = found.some(f => f.here === false) ? new Unknown({ rule: 'nis2Abroad' }) : undefined;
   const closed = surely.find(isUnknown) ?? abroad;
-  for (const { where, here, result } of found) {
-    if (here !== undefined) continue;
-    const couldBeIn = isUnknown(result) ? result.missing : result.in;
-    if (couldBeIn || !closed) throw new Unknown({ missing: where });
-  }
+  const placeless = found.filter(f => f.here === undefined);
+  const place = placeless.find(({ result }) => isUnknown(result) ? result.missing : result.in) ?? (closed ? undefined : placeless[0]);
+  if (place) throw new Unknown({ missing: place.where });
   if (closed) throw closed;
   return { applies: false, rules: ['nis2Small'], notes: ['nis2Judgment'] };
 }
