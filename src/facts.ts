@@ -1,0 +1,61 @@
+export interface Figures {
+  /** Full-time years. Owners who work there count, apprentices don't. */
+  people?: number;
+  /** Euros a year, without VAT. */
+  turnover?: number;
+  /** Balance sheet total in euros. */
+  balance?: number;
+}
+
+/** Everything the tool can know about a company. What's left out is unknown, never "no". */
+export interface Facts extends Figures {
+  kind?: 'company' | 'sole-trader' | 'public';
+  /** Established in Portugal. */
+  established?: boolean;
+  /** false: on its own. true: part of a group, figures unknown. Otherwise the figures of the whole group, this company included. */
+  group?: boolean | Figures;
+  /** The year before, counted the same way: with the group, if there is one. */
+  previousYear?: Figures;
+}
+
+export type Fact = Exclude<keyof Facts, 'previousYear'> | `group.${keyof Figures}` | `previousYear.${keyof Figures}`;
+
+/** The facts are wrong, not just incomplete. */
+export class Wrong extends Error {}
+
+type Check = (value: unknown) => string | undefined;
+
+const amount: Check = v => typeof v === 'number' && Number.isFinite(v) && v >= 0 ? undefined : 'has to be a number from 0 on';
+const yesNo: Check = v => typeof v === 'boolean' ? undefined : 'has to be true or false';
+const oneOf = (...values: string[]): Check => v => values.includes(v as string) ? undefined : `has to be one of: ${values.join(', ')}`;
+const figures: Check = v => {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) return 'has to hold people, turnover and balance';
+  for (const [key, value] of Object.entries(v)) {
+    if (!['people', 'turnover', 'balance'].includes(key)) return `has an unknown field: ${key}`;
+    const wrong = amount(value);
+    if (wrong) return `is wrong: ${key} ${wrong}`;
+  }
+};
+
+const FIELDS: Record<keyof Facts, Check> = {
+  kind: oneOf('company', 'sole-trader', 'public'),
+  established: yesNo,
+  people: amount,
+  turnover: amount,
+  balance: amount,
+  group: v => typeof v === 'boolean' ? undefined : figures(v),
+  previousYear: figures,
+};
+
+/** Checks facts from outside. A field it doesn't know is an error: a typo would otherwise look like a missing fact. */
+export function readFacts(input: unknown): Facts {
+  if (typeof input !== 'object' || input === null || Array.isArray(input)) throw new Wrong('the facts have to be one object');
+  for (const [key, value] of Object.entries(input)) {
+    if (!Object.hasOwn(FIELDS, key)) throw new Wrong(`unknown field: ${key}`);
+    const wrong = FIELDS[key as keyof Facts](value);
+    if (wrong) throw new Wrong(`${key} ${wrong}${value === null ? '. Leave it out if you don\'t know it' : ''}`);
+  }
+  const facts = input as Facts;
+  if (typeof facts.group === 'object' && facts.group.people! < facts.people!) throw new Wrong('the group can\'t have fewer people than the company itself');
+  return facts;
+}

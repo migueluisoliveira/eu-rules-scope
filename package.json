@@ -1,0 +1,23 @@
+{
+  "name": "eu-rules-scope",
+  "version": "0.1.0",
+  "description": "Says whether NIS2 and the European Accessibility Act apply to a company in Portugal: applies, doesn't apply, or can't say, with the article for every reason. Not legal advice.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "eu-rules-scope": "src/cli.ts"
+  },
+  "exports": "./src/scope.ts",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
