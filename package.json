@@ -14,7 +14,8 @@
   "scripts": {
     "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "texts": "node scripts/texts.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
