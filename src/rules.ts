@@ -152,6 +152,95 @@ export const RULES = {
     eu: 'NIS2 4',
     quotes: [['RJC', 'não prejudica o disposto no Regulamento (UE) 2022/2554']],
   },
+  classCritical: {
+    text: 'Essential: a critical entity, whatever its size',
+    law: 'RJC 6(1)(e)', eu: 'NIS2 3(1)(f)',
+    quotes: [['RJC', 'As entidades identificadas como entidades críticas nos termos da Diretiva (UE) 2022/2557'], ['NIS2', 'entities identified as critical entities under Directive (EU) 2022/2557, referred to in Article 2(3)']],
+  },
+  classAnySize: {
+    text: 'Essential: qualified trust services, top-level domains and DNS are, whatever their size',
+    law: 'RJC 6(1)(b)', eu: 'NIS2 3(1)(b)',
+    quotes: [['RJC', 'Os prestadores de serviços de confiança qualificados e registo de nomes de domínio de topo, e os prestadores de serviços de sistemas de nomes de domínio, independentemente da sua dimensão'], ['NIS2', 'qualified trust service providers and top-level domain name registries as well as DNS service providers, regardless of their size']],
+  },
+  classTelecom: {
+    text: 'Essential: communications for the public, of medium size or bigger',
+    law: 'RJC 6(1)(a), 6(1)(c)', eu: 'NIS2 3(1)(a), 3(1)(c)',
+    quotes: [['RJC', 'As empresas que oferecem redes públicas de comunicações eletrónicas ou serviços de comunicações eletrónicas acessíveis ao público que sejam consideradas médias empresas'], ['NIS2', 'which qualify as medium-sized enterprises under Article 2 of the Annex to Recommendation 2003/361/EC;']],
+  },
+  classLarge: {
+    text: 'Essential: a type in Annex I, and bigger than medium',
+    law: 'RJC 6(1)(a)', eu: 'NIS2 3(1)(a)',
+    quotes: [['RJC', 'As entidades de um dos tipos referidos no anexo i ao presente decreto-lei que excedam os limiares para as médias empresas'], ['NIS2', 'entities of a type referred to in Annex I which exceed the ceilings for medium-sized enterprises']],
+  },
+  classTold: {
+    text: 'The class the authority gave it',
+    law: 'RJC 6(1)(f), 6(3)', eu: 'NIS2 3(1)(e), 3(2)',
+    quotes: [['RJC', 'que seja qualificada como entidade essencial com base no respetivo grau de exposição da entidade aos riscos'], ['NIS2', 'that are identified by a Member State as essential entities pursuant to Article 2(2), points (b) to (e)']],
+  },
+  classRest: {
+    text: 'Important: in scope, but none of the reasons for "essential"',
+    law: 'RJC 6(2)', eu: 'NIS2 3(2)',
+    quotes: [['RJC', 'que não sejam consideradas entidades essenciais ao abrigo do número anterior'], ['NIS2', 'which do not qualify as essential entities pursuant to paragraph 1 of this Article shall be considered to be important entities']],
+  },
+  classJudgment: {
+    text: 'Essential or important is for the CNCS to decide here, after hearing the company',
+    law: 'RJC 6(1)(f), 6(3), 8(3), 8(4)', eu: 'NIS2 3(1)(e), 3(2)',
+    quotes: [['RJC', 'A qualificação das entidades pelo CNCS com base nos critérios previstos nas alíneas d) e f)'], ['RJC', 'precedida de audiência prévia da entidade em causa']],
+  },
+  classDomains: {
+    text: 'Domain name registration is in scope, but it isn\'t a type in the annexes, and the classes only cover those. Ask the CNCS',
+    law: 'RJC 3(2)(a)(iii), 6(2)', eu: 'NIS2 2(4), 3(2)',
+    quotes: [['RJC', 'são entidades importantes as entidades dos tipos referidos nos anexos i e ii']],
+  },
+  fineVerySerious: {
+    text: 'Such as not taking the security measures, or not reporting an incident',
+    law: 'RJC 61(2)', eu: 'NIS2 34(4), 34(5)',
+    quotes: [
+      ['RJC', 'De € 2 000,00 a € 10 000 000,00 ou a 2 % do volume de negócios anual a nível mundial'],
+      ['RJC', 'De € 1 250,00 a € 7 000 000,00 ou num montante máximo não inferior a 1,4 % do volume de negócios'],
+      ['RJC', 'De € 350,00 a € 200 000,00, se praticadas por uma pessoa singular'],
+      ['NIS2', 'administrative fines of a maximum of at least EUR 10 000 000 or of a maximum of at least 2 %'],
+      ['NIS2', 'administrative fines of a maximum of at least EUR 7 000 000 or of a maximum of at least 1,4 %'],
+    ],
+  },
+  fineSerious: {
+    text: 'Such as not registering, or not following an order',
+    law: 'RJC 62(2)',
+    quotes: [
+      ['RJC', 'De € 1 250,00 a € 5 000 000,00 ou a 1 % do volume de negócios anual a nível mundial'],
+      ['RJC', 'De € 875,00 a € 3 500 000,00 ou num montante máximo não inferior a 0,7 % do volume de negócios'],
+      ['RJC', 'De € 250,00 a € 125 000,00, se praticadas por uma pessoa singular'],
+    ],
+  },
+  fineMinor: {
+    text: 'Mostly about false or expired security certificates',
+    law: 'RJC 63(2)',
+    quotes: [['RJC', 'De € 875,00 a € 45 000,00, se praticadas por uma pessoa coletiva'], ['RJC', 'De € 250,00 a € 3 750,00, se praticadas por uma pessoa singular']],
+  },
+  groupTurnover: {
+    text: 'Portugal counts the turnover of the company itself for the fine, NIS2 that of the whole group',
+    law: 'RJC 61(2)', eu: 'NIS2 34(4), 34(5)',
+    quotes: [['RJC', 'da entidade essencial em causa, consoante o montante que for mais elevado'], ['NIS2', 'of the undertaking to which the essential entity belongs, whichever is higher']],
+  },
+  nis2Register: {
+    text: 'The company has to register on the platform of the CNCS. Look up the deadline there',
+    law: 'RJC 8(1)', eu: 'NIS2 3(4)',
+    quotes: [['RJC', 'As entidades previstas no artigo 3.º identificam-se em plataforma eletrónica disponibilizada pelo CNCS']],
+  },
+  nis2Dates: {
+    text: 'The law is in force since 3 April 2026. The security measures and their fines count from 22 June 2028, two years after CNCS Regulation 756/2026',
+    law: 'Decreto-Lei 125/2025, 10(2), 11',
+    quotes: [['RJC', 'produz efeitos 24 meses após a publicação da regulamentação'], ['RJC', 'entra em vigor 120 dias após a sua publicação']],
+  },
+  nis2Warning: {
+    text: 'Unless it was on purpose, a warning with a deadline comes before any fine. Negligence halves it. Until 3 April 2027 a company can ask to be let off',
+    law: 'RJC 64, 65, 66(5)',
+    quotes: [
+      ['RJC', 'Exceto em caso de dolo, a instauração de processo de contraordenação depende de prévia advertência do agente'],
+      ['RJC', 'puníveis a título negligente, sendo os limites mínimos e máximos das coimas reduzidos a metade'],
+      ['RJC', 'durante 12 meses a contar da entrada em vigor do presente decreto-lei'],
+    ],
+  },
 } satisfies Record<string, Rule>;
 
 export type RuleId = keyof typeof RULES;
