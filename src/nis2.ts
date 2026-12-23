@@ -4,15 +4,15 @@ import type { RuleId } from './rules.ts';
 import { atLeast } from './size.ts';
 import { attempt, isUnknown, need, Unknown } from './unknown.ts';
 
+const PLACES = ['established', 'servesPortugal', 'mainInPortugal'] as const;
+
 export interface TypeVerdict { in: boolean; rule: RuleId }
 export interface Verdict { applies: boolean; rules: RuleId[]; notes: RuleId[] }
 
-/** One type: in or out by which rule. Throws Unknown when that's open. */
+/** One type, taking for granted that it's under Portuguese law. Throws Unknown when it's open. */
 export function typeVerdict(type: AnnexType, facts: Facts): TypeVerdict {
-  if (!need(facts, type.where)) throw new Unknown({ rule: 'nis2Abroad' });
   if (type.special === 'domain registration') return { in: true, rule: 'nis2Domains' };
   if (type.special && type.special !== 'EU only') return { in: true, rule: 'nis2AnySize' };
-
   const verdict = bySize(facts);
   if (verdict.in && type.special === 'EU only') throw new Unknown({ rule: 'nis2EuOnly' });
   return verdict;
@@ -31,18 +31,29 @@ function bySize(facts: Facts): TypeVerdict {
 }
 
 function byTypes(facts: Facts): Verdict {
+  if (PLACES.every(place => facts[place] === false)) throw new Unknown({ rule: 'nis2Abroad' });
   const types = need(facts, 'types').map(id => typeOf(id)!);
   if (!types.length) {
     if (!need(facts, 'established')) throw new Unknown({ rule: 'nis2Abroad' });
     if (need(facts, 'authority') !== 'none') throw new Unknown({ rule: 'nis2ToldNoType' });
     return { applies: false, rules: ['nis2NoType'], notes: [] };
   }
-  const verdicts: (TypeVerdict | Unknown)[] = types.map(type => attempt(() => typeVerdict(type, facts)));
-  const inside = verdicts.filter((v): v is TypeVerdict => !isUnknown(v) && v.in);
+  const found = types.map(type => ({ where: type.where, here: facts[type.where], result: attempt(() => typeVerdict(type, facts)) }));
+  const surely = found.filter(f => f.here).map(f => f.result);
+  const inside = surely.filter((r): r is TypeVerdict => !isUnknown(r) && r.in);
   if (inside.length) return { applies: true, rules: [...new Set(inside.map(v => v.rule))], notes: types.some(t => t.finance) ? ['nis2Finance'] : [] };
-  // A missing fact goes first: it may still bring a type in.
-  const open = verdicts.filter(isUnknown);
-  if (open.length) throw open.find(v => v.missing) ?? open[0]!;
+
+  const missing = surely.filter(isUnknown).find(u => u.missing);
+  if (missing) throw missing;
+  // From here on, nothing that's surely in Portugal is in. Something that can't be answered may already be among it.
+  const abroad = found.some(f => f.here === false) ? new Unknown({ rule: 'nis2Abroad' }) : undefined;
+  const closed = surely.find(isUnknown) ?? abroad;
+  for (const { where, here, result } of found) {
+    if (here !== undefined) continue;
+    const couldBeIn = isUnknown(result) ? result.missing : result.in;
+    if (couldBeIn || !closed) throw new Unknown({ missing: where });
+  }
+  if (closed) throw closed;
   return { applies: false, rules: ['nis2Small'], notes: ['nis2Judgment'] };
 }
 

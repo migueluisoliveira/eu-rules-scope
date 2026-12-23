@@ -1,4 +1,5 @@
 import { typeOf } from './annexes.ts';
+import { PRODUCTS, SERVICES } from './consumers.ts';
 
 export interface Figures {
   /** Full-time years. Owners who work there count, apprentices don't. */
@@ -30,6 +31,10 @@ export interface Facts extends Figures {
   servesPortugal?: boolean;
   /** Decides on its cybersecurity mainly in Portugal. */
   mainInPortugal?: boolean;
+  /** For consumers, made, imported or sold. Ids from consumers.ts, empty for none. */
+  products?: string[];
+  /** For consumers. Ids from consumers.ts, empty for none. */
+  services?: string[];
 }
 
 export type Fact = Exclude<keyof Facts, 'previousYear'> | `group.${keyof Figures}` | `previousYear.${keyof Figures}`;
@@ -72,6 +77,8 @@ const FIELDS: Record<keyof Facts, Check> = {
   defenceOnly: yesNo,
   servesPortugal: yesNo,
   mainInPortugal: yesNo,
+  products: listOf(id => PRODUCTS.some(p => p.id === id)),
+  services: listOf(id => SERVICES.some(s => s.id === id)),
 };
 
 /** Checks facts from outside. A field it doesn't know is an error: a typo would otherwise look like a missing fact. */

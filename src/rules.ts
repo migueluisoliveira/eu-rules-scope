@@ -241,6 +241,82 @@ export const RULES = {
       ['RJC', 'durante 12 meses a contar da entrada em vigor do presente decreto-lei'],
     ],
   },
+  eaaProducts: {
+    text: 'Makes, imports or sells products on the list for consumers. That counts whatever the size',
+    law: 'DL 82/2022 2(1)', eu: 'EAA 2(1)',
+    quotes: [['DL82', 'o presente decreto-lei aplica-se aos seguintes produtos'], ['EAA', 'This Directive applies to the following products placed on the market after 28 June 2025']],
+  },
+  eaaServices: {
+    text: 'Offers services on the list to consumers, and isn\'t a micro company',
+    law: 'DL 82/2022 2(3), 39(1)', eu: 'EAA 2(2), 3(23)',
+    quotes: [
+      ['DL82', 'aos serviços prestados aos consumidores a partir desta data'],
+      ['EAA', 'an enterprise which employs fewer than 10 persons and which has an annual turnover not exceeding EUR 2 million or an annual balance sheet total not exceeding EUR 2 million'],
+      ['EAA', 'at the individual request of a consumer with a view to concluding a consumer contract'],
+      ['EAA', 'for purposes which are outside his trade, business, craft or profession'],
+    ],
+  },
+  eaaMicro: {
+    text: 'No products on the list, and services don\'t count for a micro company: fewer than 10 people, and turnover or balance sheet up to 2 million',
+    law: 'DL 82/2022 2(5)(b)', eu: 'EAA 4(5), 3(23)',
+    quotes: [['DL82', 'Às microempresas que prestam os serviços previstos no n.º 3'], ['EAA', 'Microenterprises providing services shall be exempt from complying with the accessibility requirements']],
+  },
+  eaaNothing: {
+    text: 'No product or service on the list',
+    law: 'DL 82/2022 2(1), 2(3)', eu: 'EAA 2(1), 2(2)',
+    quotes: [['DL82', 'o presente decreto-lei é aplicável aos seguintes serviços']],
+  },
+  eaaPublic: {
+    text: 'Public bodies have a law of their own for websites and apps, which this tool doesn\'t cover',
+    law: 'DL 82/2022 2(6)(f)',
+    quotes: [['DL82', 'Diretiva (UE) 2016/2102 do Parlamento Europeu e do Conselho, de 26 de outubro de 2016']],
+  },
+  eaaAbroad: {
+    text: 'Not established in Portugal. Another country\'s law may count, or the Portuguese one too for what\'s sold here. This tool doesn\'t cover that',
+    law: 'DL 82/2022 2',
+    quotes: [],
+  },
+  eaaMicroProducts: {
+    text: 'Only the products count. Its services are out, because it\'s a micro company',
+    law: 'DL 82/2022 2(5)(b)', eu: 'EAA 4(5)',
+    quotes: [['DL82', 'Às microempresas que prestam os serviços previstos no n.º 3']],
+  },
+  eaaBurden: {
+    text: 'If a requirement would change the product or service at its core, or be too heavy a burden, it falls away. But only after a written assessment. Micro companies with products only have to explain it when asked',
+    law: 'DL 82/2022 14(1) to (5)', eu: 'EAA 14(1) to (4)',
+    quotes: [['DL82', 'Não resulte na imposição de encargos desproporcionados aos operadores económicos'], ['DL82', 'conservar os respetivos resultados durante um período de cinco anos']],
+  },
+  eaaOldContracts: {
+    text: 'Counts since 28 June 2025. Older products may still be used for services until 28 June 2030. For old contracts the texts differ: signed before 28 June 2025 in the EU text, before 7 December 2022 in the Portuguese one',
+    law: 'DL 82/2022 38(1), 38(2), 39(1), 40', eu: 'EAA 32(1)',
+    quotes: [
+      ['DL82', 'O presente decreto-lei produz efeitos a partir de 28 de junho de 2025'],
+      ['DL82', 'celebrados antes da sua entrada em vigor'],
+      ['DL82', 'entra em vigor no dia seguinte à sua publicação'],
+      ['EAA', 'Service contracts agreed before 28 June 2025 may continue without alteration until they expire'],
+    ],
+  },
+  eaaContent: {
+    text: 'Some content is out: videos and office files from before 28 June 2025, maps, other people\'s content, archives',
+    law: 'DL 82/2022 2(5)(a)', eu: 'EAA 2(4)',
+    quotes: [['DL82', 'Conteúdos pré-gravados em multimédia dinâmica'], ['EAA', 'third-party content that is neither funded, developed by, or under the control of, the economic operator concerned']],
+  },
+  eaaFineVerySerious: {
+    text: 'Such as selling something that isn\'t accessible, or having no assessment. Negligence halves it',
+    law: 'DL 82/2022 29(2)(b), 29(4)(a), 29(6); RGCO 17(1), 17(2)',
+    quotes: [
+      ['DL82', 'de € 24 000 até ao limiar máximo previsto no Decreto-Lei n.º 433/82'],
+      ['DL82', 'de € 2000 até ao limiar máximo previsto no Decreto-Lei n.º 433/82'],
+      ['DL82', 'A tentativa e a negligência são puníveis, sendo os limites mínimo e máximo reduzidos para metade'],
+      ['RGCO', 'mínimo da coima aplicável às pessoas singulares é de E 3,74 e o máximo de E 3740,98'],
+      ['RGCO', 'máximo da coima aplicável às pessoas colectivas é de E 44 891,81'],
+    ],
+  },
+  eaaFineSerious: {
+    text: 'Other duties, such as missing labels or documents',
+    law: 'DL 82/2022 29(2)(a)',
+    quotes: [['DL82', 'de € 12 000 a € 24 000'], ['DL82', 'de € 650 a € 1500']],
+  },
 } satisfies Record<string, Rule>;
 
 export type RuleId = keyof typeof RULES;
