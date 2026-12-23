@@ -1,3 +1,5 @@
+import { typeOf } from './annexes.ts';
+
 export interface Figures {
   /** Full-time years. Owners who work there count, apprentices don't. */
   people?: number;
@@ -16,6 +18,18 @@ export interface Facts extends Figures {
   group?: boolean | Figures;
   /** The year before, counted the same way: with the group, if there is one. */
   previousYear?: Figures;
+  /** Ids from the list in annexes.ts. An empty list means none of them. */
+  types?: string[];
+  /** What the CNCS or another Portuguese authority has told the company it is. */
+  authority?: 'none' | 'essential' | 'important' | 'critical';
+  /** The only one in the country with a service that critical activities depend on. */
+  onlyProvider?: boolean;
+  /** Works only for defence, police or intelligence bodies. */
+  defenceOnly?: boolean;
+  /** Offers its networks or communications services in Portugal. */
+  servesPortugal?: boolean;
+  /** Decides on its cybersecurity mainly in Portugal. */
+  mainInPortugal?: boolean;
 }
 
 export type Fact = Exclude<keyof Facts, 'previousYear'> | `group.${keyof Figures}` | `previousYear.${keyof Figures}`;
@@ -37,6 +51,13 @@ const figures: Check = v => {
   }
 };
 
+const listOf = (known: (id: string) => unknown): Check => v => {
+  if (!Array.isArray(v)) return 'has to be a list, empty for none';
+  const strange = v.find(id => typeof id !== 'string' || !known(id));
+  if (strange !== undefined) return `has an unknown entry: ${strange}`;
+  if (new Set(v).size < v.length) return 'has an entry twice';
+};
+
 const FIELDS: Record<keyof Facts, Check> = {
   kind: oneOf('company', 'sole-trader', 'public'),
   established: yesNo,
@@ -45,6 +66,12 @@ const FIELDS: Record<keyof Facts, Check> = {
   balance: amount,
   group: v => typeof v === 'boolean' ? undefined : figures(v),
   previousYear: figures,
+  types: listOf(typeOf),
+  authority: oneOf('none', 'essential', 'important', 'critical'),
+  onlyProvider: yesNo,
+  defenceOnly: yesNo,
+  servesPortugal: yesNo,
+  mainInPortugal: yesNo,
 };
 
 /** Checks facts from outside. A field it doesn't know is an error: a typo would otherwise look like a missing fact. */

@@ -22,3 +22,5 @@ export function need<K extends Fact & keyof Facts>(facts: Facts, key: K): NonNul
 export function attempt<T>(f: () => T): T | Unknown {
   try { return f(); } catch (e) { if (e instanceof Unknown) return e; throw e; }
 }
+
+export const isUnknown = (value: unknown): value is Unknown => value instanceof Unknown;
